@@ -1,0 +1,109 @@
+{
+	"info": {
+		"name": "Wallet Service API",
+		"description": "API collection for testing Wallet Service tasks including Deposits, Withdrawals, and Transfers.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/health"
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Wallet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"owner_name\": \"John Doe\",\n    \"currency\": \"USD\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/wallets"
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Deposit Funds",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Idempotency-Key", "value": "unique-id-123", "description": "Required for idempotency" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"amount\": 10000\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/wallets/1/deposit"
+				},
+				"description": "Amount is in minor units (e.g., 10000 = 100.00)"
+			},
+			"response": []
+		},
+		{
+			"name": "Withdraw Funds",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Idempotency-Key", "value": "unique-id-456" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"amount\": 3000\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/wallets/1/withdraw"
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Transfer Funds",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Idempotency-Key", "value": "transfer-id-789" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"from_wallet_id\": 1,\n    \"to_wallet_id\": 2,\n    \"amount\": 5000\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/transfers"
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Transaction History",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/wallets/1/transactions?page=1&type=deposit"
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000"
+		}
+	]
+}
